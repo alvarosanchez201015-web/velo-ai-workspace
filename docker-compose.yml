@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./voltcompute-backend
+    ports:
+      - "3000:3000"
+    volumes:
+      # Persist SQLite Database
+      - ./voltcompute-backend/leases.db:/usr/src/app/leases.db
+      - ./voltcompute-backend/chat.db:/usr/src/app/chat.db
+      # Persist .env (or ignore this if baking in env, but for dev this is good)
+      - ./voltcompute-backend/.env:/usr/src/app/.env
+    environment:
+      - PORT=3000
+    restart: always
+
+  frontend:
+    build: ./voltcompute-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: always
